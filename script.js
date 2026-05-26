@@ -59,6 +59,48 @@ document.addEventListener('DOMContentLoaded', () => {
     setTheme(!isDark);
   });
 
+  /* ---------- Copy Email ---------- */
+  const emailCopyBtn = document.querySelector('[data-copy-email]');
+  if (emailCopyBtn) {
+    const email = emailCopyBtn.getAttribute('data-copy-email');
+    const labelNode = emailCopyBtn.querySelector('span') || emailCopyBtn;
+    const defaultLabel = labelNode.textContent.trim();
+
+    const setLabel = (text) => {
+      labelNode.textContent = text;
+    };
+
+    const copyText = async (text) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    };
+
+    emailCopyBtn.addEventListener('click', async () => {
+      try {
+        await copyText(email);
+        setLabel('Copied');
+      } catch {
+        setLabel('Copy failed');
+      }
+
+      window.setTimeout(() => {
+        setLabel(defaultLabel);
+      }, 1600);
+    });
+  }
+
   /* ---------- Navbar Scroll Effect ---------- */
   const navbar = document.querySelector('.navbar');
   let lastScroll = 0;

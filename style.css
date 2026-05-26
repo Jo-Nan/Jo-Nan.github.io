@@ -358,6 +358,11 @@ img {
   backdrop-filter: blur(8px);
   transition: all var(--duration) var(--ease);
 }
+.hero__link--copy {
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+}
 .hero__link:hover {
   color: var(--clr-accent);
   background: var(--clr-accent-bg);
