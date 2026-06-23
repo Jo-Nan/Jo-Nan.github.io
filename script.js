@@ -1,190 +1,178 @@
-/* ========================================
-   Nan Qiao Academic Homepage — Interactions
-   ======================================== */
+/* ============================================================
+   Nan Qiao — Academic Homepage
+   ============================================================ */
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
+  'use strict';
 
-  /* ---------- Theme Toggle ---------- */
+  /* ---------- Theme ---------- */
+  const THEME_KEY = 'nq-theme';
+  const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const savedTheme = localStorage.getItem('theme');
+  const themeIcon = document.getElementById('themeIcon');
 
-  let globeLoaded = false;
+  const SUN_PATH = `
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>`;
+  const MOON_PATH = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>`;
 
-  function loadGlobe() {
-    const container = document.getElementById('globeContainer');
-    if (!container || globeLoaded) return;
-    // Clear previous content
-    container.innerHTML = '';
-    const script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.id = 'clstr_globe';
-    script.src = '//clustrmaps.com/globe.js?d=zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
-    container.appendChild(script);
-    globeLoaded = true;
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeIcon) themeIcon.innerHTML = theme === 'dark' ? SUN_PATH : MOON_PATH;
   }
-
-  function removeGlobe() {
-    const container = document.getElementById('globeContainer');
-    if (!container) return;
-    container.innerHTML = '';
-    globeLoaded = false;
+  function currentTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-
-  function setTheme(dark) {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    themeBtn.textContent = dark ? '☀️' : '🌙';
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-    
-    // Always ensure globe is loaded for tracking
-    loadGlobe();
-    
-    // Toggle visibility of the visitors section based on theme
-    const visitorsSection = document.getElementById('visitors');
-    if (visitorsSection) {
-      visitorsSection.style.display = dark ? 'block' : 'none';
-    }
-  }
-
-  // Initialize theme
-  if (savedTheme) {
-    setTheme(savedTheme === 'dark');
-  } else {
-    // Default to light regardless of OS preference
-    setTheme(false);
-  }
-
-  themeBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    setTheme(!isDark);
+  applyTheme(currentTheme());
+  themeBtn?.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
   });
 
-  /* ---------- Copy Email ---------- */
-  const emailCopyBtn = document.querySelector('[data-copy-email]');
-  if (emailCopyBtn) {
-    const email = emailCopyBtn.getAttribute('data-copy-email');
-    const labelNode = emailCopyBtn.querySelector('span') || emailCopyBtn;
-    const defaultLabel = labelNode.textContent.trim();
-
-    const setLabel = (text) => {
-      labelNode.textContent = text;
-    };
-
-    const copyText = async (text) => {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return;
-      }
-
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    };
-
-    emailCopyBtn.addEventListener('click', async () => {
-      try {
-        await copyText(email);
-        setLabel('Copied');
-      } catch {
-        setLabel('Copy failed');
-      }
-
-      window.setTimeout(() => {
-        setLabel(defaultLabel);
-      }, 1600);
-    });
-  }
-
-  /* ---------- Navbar Scroll Effect ---------- */
-  const navbar = document.querySelector('.navbar');
-  let lastScroll = 0;
-
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-    if (currentScroll > 16) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-    lastScroll = currentScroll;
-  }, { passive: true });
-
-  /* ---------- Active Nav Link ---------- */
-  const sections = document.querySelectorAll('.section[id]');
-  const navLinks = document.querySelectorAll('.navbar__links a[href^="#"]');
-
-  function updateActiveLink() {
-    const scrollY = window.scrollY + 120;
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-      if (scrollY >= top && scrollY < top + height) {
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
-  updateActiveLink();
-
-  /* ---------- Mobile Menu ---------- */
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinksList = document.getElementById('navLinks');
-
-  if (menuToggle) {
-    menuToggle.addEventListener('click', () => {
-      menuToggle.classList.toggle('open');
-      navLinksList.classList.toggle('open');
-    });
-
-    // Close mobile menu on link click
-    navLinksList.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuToggle.classList.remove('open');
-        navLinksList.classList.remove('open');
-      });
-    });
-  }
-
-  /* ---------- Scroll Reveal ---------- */
-  const reveals = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px',
-    }
+  /* ---------- Mobile nav ---------- */
+  const navLinks = document.getElementById('navLinks');
+  const menuBtn = document.getElementById('menuToggle');
+  menuBtn?.addEventListener('click', () => navLinks?.classList.toggle('is-open'));
+  navLinks?.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('is-open'))
   );
 
-  reveals.forEach(el => revealObserver.observe(el));
+  /* ---------- Active section highlight ---------- */
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navItems = Array.from(document.querySelectorAll('.navbar__links a'));
+  const linkBySection = new Map(
+    navItems.map(a => [a.getAttribute('href').slice(1), a])
+  );
 
-  /* ---------- Smooth scroll for anchor links ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      navItems.forEach(a => a.classList.remove('is-active'));
+      linkBySection.get(id)?.classList.add('is-active');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(s => navObserver.observe(s));
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ---------- Copy email ---------- */
+  const toast = document.getElementById('toast');
+  function showToast(msg = 'Email copied') {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-visible');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('is-visible'), 1800);
+  }
+  document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('Email copied: ' + email);
+      } catch {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Email copied: ' + email); }
+        catch { showToast('Copy failed'); }
+        document.body.removeChild(ta);
       }
     });
   });
-});
+
+  /* ---------- Footer year ---------- */
+  const yearEl = document.getElementById('footerYear');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- ClustrMaps globe ---------- */
+  (function loadGlobe() {
+    const container = document.getElementById('globeContainer');
+    if (!container || container.dataset.loaded) return;
+    container.dataset.loaded = '1';
+    const s = document.createElement('script');
+    s.id = 'clstr_globe';
+    s.async = true;
+    s.src = 'https://clustrmaps.com/globe.js?d=zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
+    container.appendChild(s);
+  })();
+
+  /* ---------- Custom cursor ---------- */
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const supportsFinePointer =
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (dot && ring && supportsFinePointer) {
+    document.documentElement.classList.add('has-custom-cursor');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0,  ringY = 0;
+    let visible = false;
+
+    const HOVER_SELECTOR = 'a, button, [role="button"], .interest-tag, .service-tag, .award, .pub, .timeline__item, .navbar__logo, .hero__photo-wrapper, .about-card, .news-list li';
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // Dot follows mouse instantly
+      dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      if (!visible) {
+        visible = true;
+        dot.classList.add('is-visible');
+        ring.classList.add('is-visible');
+      }
+    });
+
+    document.addEventListener('mouseleave', () => {
+      visible = false;
+      dot.classList.remove('is-visible');
+      ring.classList.remove('is-visible');
+    });
+
+    document.addEventListener('mousedown', () => dot.classList.add('is-active'));
+    document.addEventListener('mouseup',   () => dot.classList.remove('is-active'));
+
+    // Hover state with event delegation
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(HOVER_SELECTOR)) {
+        ring.classList.add('is-hover');
+        dot.classList.add('is-hover');
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(HOVER_SELECTOR)) {
+        ring.classList.remove('is-hover');
+        dot.classList.remove('is-hover');
+      }
+    });
+
+    // Halo lerps toward mouse for a subtle trailing glow
+    const LERP = 0.22;
+    function tick() {
+      ringX += (mouseX - ringX) * LERP;
+      ringY += (mouseY - ringY) * LERP;
+      ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+})();
