@@ -74,7 +74,7 @@
           <p class="hero__title">Ph.D. Student · Computer Science</p>
           <p class="hero__affiliation">
             <strong>Central South University</strong> (Expected Dec. 2026)<br />
-            Visiting <strong>Tsinghua University</strong>, Dept. of CS&amp;T, Institute of HCI
+            Visiting <strong>Tsinghua University</strong>, CS Dept., Institute of HCI
           </p>
 
           <div class="interests">
@@ -84,16 +84,8 @@
             <span class="interest-tag">Federated Learning</span>
             <span class="interest-tag">Decision Intelligence</span>
           </div>
-        </div>
 
-        <aside class="hero__aside reveal">
-          <div class="hero__photo-wrapper">
-            <img src="assets/my-photo.png" alt="Nan Qiao — Portrait" class="hero__photo hero__photo--main" />
-            <img src="assets/id-photo.jpg" alt="Nan Qiao — Formal" class="hero__photo hero__photo--alt" />
-          </div>
-        </aside>
-
-        <div class="hero__links reveal">
+          <div class="hero__links">
             <button type="button" class="hero__link" data-copy-email="nanqiao.ai@gmail.com"
               aria-label="Copy email address">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -127,24 +119,31 @@
               </svg>
               CV
             </a>
+          </div>
         </div>
+
+        <aside class="hero__aside reveal">
+          <div class="hero__photo-wrapper">
+            <img src="assets/my-photo.png" alt="Nan Qiao — Portrait" class="hero__photo hero__photo--main" />
+            <img src="assets/id-photo.jpg" alt="Nan Qiao — Formal" class="hero__photo hero__photo--alt" />
+          </div>
+        </aside>
       </div>
 
       <div class="about-card reveal">
         <span class="about-card__label" data-icon="👨‍💻">about me</span>
         <p class="about-card__body">
-          I am a Ph.D. student in Computer Science at Central South University, currently
-          visiting the <span class="hl">Institute of Human-Computer Interaction and Media Integration</span>,
-          <span class="hl">Department of Computer Science and Technology</span>,
-          Tsinghua University, advised by
+          I am a fifth-year Ph.D. student in Computer Science at Central South University
+          (expected graduation: <span class="hl">Dec. 2026</span>), currently
+          visiting the Department of Computer Science and Technology,
+          <span class="hl">Tsinghua University</span>, advised by
           <a href="https://juren1987.github.io/" target="_blank" rel="noopener">Prof. Ju Ren</a>.
         </p>
         <p class="about-card__body">
           My research focuses on principled algorithms for <span class="hl">Offline RL</span>,
-          <span class="hl">RL for Mid-training</span>, and <span class="hl">Decision Intelligence</span>.
-          Recently I have been working on
-          <span class="hl">collapse-suppressed optimizers</span> and
-          <span class="hl">cross-covariance control</span> for offline RL.
+          RL for Mid-training, and Decision Intelligence. I focus on a less-studied
+          yet fundamental problem: <span class="hl">stabilizing critic-model training</span>
+          for reinforcement learning.
         </p>
       </div>
     </div>
@@ -406,8 +405,17 @@
     <div class="container">
       <h2 class="section__title reveal" data-icon="🌏">Visitors</h2>
       <div class="visitors reveal">
-        <div class="visitors__globe" id="globeContainer" aria-label="Visitor globe"></div>
-        <p class="visitors__hint">Hover the globe to see where readers come from.</p>
+        <a class="visitors__map-link"
+           href="https://clustrmaps.com/site/1cefh?utm_source=widget"
+           target="_blank" rel="noopener"
+           title="Click for full visitor map">
+          <img class="visitors__map"
+               id="visitorMap"
+               alt="Visitor map"
+               src="https://clustrmaps.com/map_v2.png?d=zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w&cl=ffffff&w=a"
+               loading="lazy" />
+        </a>
+        <p class="visitors__hint">Click the map to see where readers come from.</p>
       </div>
     </div>
   </section>

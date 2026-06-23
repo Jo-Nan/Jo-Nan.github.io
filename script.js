@@ -102,16 +102,30 @@
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- ClustrMaps globe ---------- */
-  (function loadGlobe() {
-    const container = document.getElementById('globeContainer');
-    if (!container || container.dataset.loaded) return;
-    container.dataset.loaded = '1';
-    const s = document.createElement('script');
-    s.id = 'clstr_globe';
-    s.async = true;
-    s.src = 'https://clustrmaps.com/globe.js?d=zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
-    container.appendChild(s);
+  /* ---------- ClustrMaps static map fallback ---------- */
+  (function fallbackVisitorMap() {
+    const img = document.getElementById('visitorMap');
+    if (!img) return;
+    const DATA_ID = 'zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
+    const candidates = [
+      'https://clustrmaps.com/map_v2.png?d=' + DATA_ID + '&cl=ffffff&w=a',
+      'https://www.clustrmaps.com/map_v2.png?d=' + DATA_ID,
+      'https://clustrmaps.com/map.png?d=' + DATA_ID,
+    ];
+    let i = 0;
+    img.onerror = () => {
+      i += 1;
+      if (i < candidates.length) {
+        img.src = candidates[i];
+      } else {
+        img.onerror = null;
+        // graceful fallback: replace with a tiny placeholder
+        img.replaceWith(Object.assign(document.createElement('p'), {
+          textContent: 'Visitor map temporarily unavailable.',
+          style: 'margin:0;color:var(--text-faint);font-size:.8rem;text-align:center;'
+        }));
+      }
+    };
   })();
 
   /* ---------- Custom cursor ---------- */
