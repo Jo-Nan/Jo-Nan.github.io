@@ -95,13 +95,19 @@ section { scroll-margin-top: 72px; }
   margin: 0 0 24px;
   letter-spacing: -0.01em;
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--text);
 }
 .section__title::before {
-  content: "# ";
-  color: var(--accent);
-  font-weight: 700;
+  content: attr(data-icon);
+  font-size: 1.25rem;
+  line-height: 1;
+  /* render emoji in color even on monochrome stacks */
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+               "Twemoji Mozilla", "EmojiOne Color", sans-serif;
+  filter: saturate(1.05);
 }
 .section__title::after {
   content: "";
@@ -332,6 +338,16 @@ section { scroll-margin-top: 72px; }
   letter-spacing: 0.04em;
   text-transform: lowercase;
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.about-card__label::before {
+  content: attr(data-icon);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+               "Twemoji Mozilla", "EmojiOne Color", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1;
 }
 .about-card__body {
   margin: 0;
@@ -348,8 +364,7 @@ section { scroll-margin-top: 72px; }
 */
 .hl,
 .about-card__body em,
-.timeline__details em,
-.news-content em {
+.timeline__details em {
   background: var(--hl-bg);
   color: var(--hl-fg);
   font-style: normal;
@@ -358,6 +373,11 @@ section { scroll-margin-top: 72px; }
   border-radius: 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+/* News titles: italic only, no background */
+.news-content em {
+  font-style: normal;
+  color: var(--text);
 }
 
 /* ---------- News ---------- */
