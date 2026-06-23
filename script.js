@@ -119,7 +119,6 @@
         img.src = candidates[i];
       } else {
         img.onerror = null;
-        // graceful fallback: replace with a tiny placeholder
         img.replaceWith(Object.assign(document.createElement('p'), {
           textContent: 'Visitor map temporarily unavailable.',
           style: 'margin:0;color:var(--text-faint);font-size:.8rem;text-align:center;'
@@ -127,6 +126,8 @@
       }
     };
   })();
+
+
 
   /* ---------- Custom cursor ---------- */
   const dot  = document.getElementById('cursorDot');
