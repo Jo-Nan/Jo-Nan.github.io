@@ -102,7 +102,7 @@
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- ClustrMaps spinning globe ---------- */
+  /* ---------- MapMyVisitors spinning globe (formerly ClustrMaps) ---------- */
   let globeLoaded = false;
   function loadGlobe() {
     const container = document.getElementById('globeContainer');
@@ -110,8 +110,8 @@
     container.innerHTML = '';
     const s = document.createElement('script');
     s.type = 'text/javascript';
-    s.id = 'clstr_globe';
-    s.src = '//clustrmaps.com/globe.js?d=zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
+    s.id = 'mmvst_globe';
+    s.src = '//mapmyvisitors.com/globe.js?d=Nj7PBWi1NR0m6592i4N0bF8mwJQBDoJ50lJOEeTtY2c';
     container.appendChild(s);
     globeLoaded = true;
   }
