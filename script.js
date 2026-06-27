@@ -111,7 +111,7 @@
     const s = document.createElement('script');
     s.type = 'text/javascript';
     s.id = 'mmvst_globe';
-    s.src = '//mapmyvisitors.com/globe.js?d=Nj7PBWi1NR0m6592i4N0bF8mwJQBDoJ50lJOEeTtY2c';
+    s.src = '//mapmyvisitors.com/globe.js?d=n0IFyMykt4v8i9CzzFjB7uZ8FRf-2PIx_YpgA3YvG1c&cl=ffffff&w=a';
     container.appendChild(s);
     globeLoaded = true;
   }
