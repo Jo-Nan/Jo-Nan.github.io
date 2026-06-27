@@ -808,9 +808,22 @@ section { scroll-margin-top: 72px; }
    Activated only on devices with a fine pointer (desktop mouse).
    ============================================================ */
 :root {
-  --firefly-core: #fff6b0;                 /* 亮黄白核心 */
-  --firefly-glow: rgba(255, 214, 64, .65);  /* 暖黄外晕 */
-  --firefly-warm: rgba(190, 255, 120, .35); /* 黄绿微光 */
+  /* 亮色模式：整体往橙色再推一档，白天背景下更醒目 */
+  --firefly-core:   #ffd277;                  /* 暖橙黄核心 */
+  --firefly-glow:   rgba(255, 145, 30, .70);  /* 橙色外晕 */
+  --firefly-warm:   rgba(255, 110, 25, .36);  /* 深暖橙微光 */
+  --firefly-bright: rgba(255, 165, 55, .92);  /* hover 高亮核心 */
+  --firefly-halo1:  rgba(255, 145, 30, .30);  /* halo 内圈（橙） */
+  --firefly-halo2:  rgba(255, 110, 25, .14);  /* halo 外圈（深橙） */
+}
+[data-theme="dark"] {
+  /* 暗色模式：保持原来的萤火虫黄绿 */
+  --firefly-core:   #fff6b0;
+  --firefly-glow:   rgba(255, 214, 64, .65);
+  --firefly-warm:   rgba(190, 255, 120, .35);
+  --firefly-bright: rgba(255, 230, 120, .9);
+  --firefly-halo1:  rgba(255, 214, 64, .28);
+  --firefly-halo2:  rgba(190, 255, 120, .12);
 }
 .cursor {
   position: fixed;
@@ -859,8 +872,8 @@ section { scroll-margin-top: 72px; }
   width: 24px;
   height: 24px;
   background: radial-gradient(circle,
-              rgba(255, 214, 64, .28) 0%,
-              rgba(190, 255, 120, .12) 55%,
+              var(--firefly-halo1) 0%,
+              var(--firefly-halo2) 55%,
               transparent 75%);
   transform: translate(-50%, -50%);
   transition: opacity .2s var(--ease),
@@ -875,7 +888,7 @@ section { scroll-margin-top: 72px; }
   transform: translate(-50%, -50%) scale(1.4);
   animation: none;
   box-shadow:
-    0 0 10px 3px rgba(255, 230, 120, .9),
+    0 0 10px 3px var(--firefly-bright),
     0 0 24px 7px var(--firefly-glow),
     0 0 40px 12px var(--firefly-warm);
 }
@@ -883,8 +896,8 @@ section { scroll-margin-top: 72px; }
   width: 46px;
   height: 46px;
   background: radial-gradient(circle,
-              rgba(255, 214, 64, .38) 0%,
-              rgba(190, 255, 120, .18) 50%,
+              var(--firefly-glow) 0%,
+              var(--firefly-halo2) 50%,
               transparent 72%);
 }
 
