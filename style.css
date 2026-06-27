@@ -656,24 +656,17 @@ section { scroll-margin-top: 72px; }
   max-width: 380px;
   margin: 0 auto;
 }
-.visitors__map-link {
-  display: block;
+.visitors__globe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
-  border-radius: 6px;
-  overflow: hidden;
-  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  min-height: 200px;
 }
-.visitors__map-link:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--accent) 50%, transparent);
-  text-decoration: none;
-}
-.visitors__map {
-  width: 100%;
+.visitors__globe canvas,
+.visitors__globe img {
+  max-width: 100%;
   height: auto;
-  display: block;
-  background: var(--surface-2);
-  min-height: 180px;
 }
 .visitors__hint {
   margin: 0;
@@ -811,12 +804,13 @@ section { scroll-margin-top: 72px; }
 }
 
 /* ============================================================
-   Custom cursor — red dot with soft trailing glow.
+   Custom cursor — firefly glow with soft trailing halo.
    Activated only on devices with a fine pointer (desktop mouse).
    ============================================================ */
 :root {
-  --cursor-red:      #ff3b3b;
-  --cursor-red-glow: rgba(255, 59, 59, .55);
+  --firefly-core: #fff6b0;                 /* 亮黄白核心 */
+  --firefly-glow: rgba(255, 214, 64, .65);  /* 暖黄外晕 */
+  --firefly-warm: rgba(190, 255, 120, .35); /* 黄绿微光 */
 }
 .cursor {
   position: fixed;
@@ -828,27 +822,45 @@ section { scroll-margin-top: 72px; }
   will-change: transform, opacity;
 }
 
-/* Inner red dot — instantly follows the mouse */
+/* Inner firefly core — instantly follows the mouse, softly flickering */
 .cursor--dot {
   width: 8px;
   height: 8px;
-  background: var(--cursor-red);
+  background: var(--firefly-core);
   box-shadow:
-    0 0 8px 2px var(--cursor-red-glow),
-    0 0 18px 4px rgba(255, 59, 59, .25);
+    0 0 6px 2px var(--firefly-glow),
+    0 0 14px 5px var(--firefly-glow),
+    0 0 26px 9px var(--firefly-warm);
   transform: translate(-50%, -50%);
   transition: opacity .2s var(--ease),
               transform .15s var(--ease),
               box-shadow .2s var(--ease);
+  animation: firefly-flicker 2.4s ease-in-out infinite;
 }
 
-/* Outer soft halo — lerps behind for trailing effect */
+/* Gentle glow breathing, like a firefly's pulse */
+@keyframes firefly-flicker {
+  0%, 100% {
+    box-shadow:
+      0 0 6px 2px var(--firefly-glow),
+      0 0 14px 5px var(--firefly-glow),
+      0 0 26px 9px var(--firefly-warm);
+  }
+  50% {
+    box-shadow:
+      0 0 4px 1px var(--firefly-glow),
+      0 0 9px 3px var(--firefly-glow),
+      0 0 16px 5px var(--firefly-warm);
+  }
+}
+
+/* Outer soft halo — lerps behind for trailing glow */
 .cursor--ring {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   background: radial-gradient(circle,
-              rgba(255, 59, 59, .25) 0%,
-              rgba(255, 59, 59, .10) 55%,
+              rgba(255, 214, 64, .28) 0%,
+              rgba(190, 255, 120, .12) 55%,
               transparent 75%);
   transform: translate(-50%, -50%);
   transition: opacity .2s var(--ease),
@@ -858,19 +870,21 @@ section { scroll-margin-top: 72px; }
 }
 .cursor.is-visible { opacity: 1; }
 
-/* Hover state on interactive elements: dot pulses brighter, halo grows */
+/* Hover state on interactive elements: core brightens, halo grows */
 .cursor--dot.is-hover {
   transform: translate(-50%, -50%) scale(1.4);
+  animation: none;
   box-shadow:
-    0 0 12px 3px rgba(255, 59, 59, .85),
-    0 0 26px 6px rgba(255, 59, 59, .4);
+    0 0 10px 3px rgba(255, 230, 120, .9),
+    0 0 24px 7px var(--firefly-glow),
+    0 0 40px 12px var(--firefly-warm);
 }
 .cursor--ring.is-hover {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   background: radial-gradient(circle,
-              rgba(255, 59, 59, .35) 0%,
-              rgba(255, 59, 59, .15) 50%,
+              rgba(255, 214, 64, .38) 0%,
+              rgba(190, 255, 120, .18) 50%,
               transparent 72%);
 }
 

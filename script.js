@@ -102,30 +102,32 @@
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- ClustrMaps static map fallback ---------- */
-  (function fallbackVisitorMap() {
-    const img = document.getElementById('visitorMap');
-    if (!img) return;
-    const DATA_ID = 'zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
-    const candidates = [
-      'https://clustrmaps.com/map_v2.png?d=' + DATA_ID + '&cl=ffffff&w=a',
-      'https://www.clustrmaps.com/map_v2.png?d=' + DATA_ID,
-      'https://clustrmaps.com/map.png?d=' + DATA_ID,
-    ];
-    let i = 0;
-    img.onerror = () => {
-      i += 1;
-      if (i < candidates.length) {
-        img.src = candidates[i];
-      } else {
-        img.onerror = null;
-        img.replaceWith(Object.assign(document.createElement('p'), {
-          textContent: 'Visitor map temporarily unavailable.',
-          style: 'margin:0;color:var(--text-faint);font-size:.8rem;text-align:center;'
-        }));
-      }
-    };
-  })();
+  /* ---------- ClustrMaps spinning globe ---------- */
+  let globeLoaded = false;
+  function loadGlobe() {
+    const container = document.getElementById('globeContainer');
+    if (!container || globeLoaded) return;
+    container.innerHTML = '';
+    const s = document.createElement('script');
+    s.type = 'text/javascript';
+    s.id = 'clstr_globe';
+    s.src = '//clustrmaps.com/globe.js?d=zyzOYPehJe1sD1r3RxM-keMHDULQTjFOezOPzMl1V6w';
+    container.appendChild(s);
+    globeLoaded = true;
+  }
+  // Load once the visitors section scrolls into view
+  const globeContainer = document.getElementById('globeContainer');
+  if (globeContainer) {
+    const globeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          loadGlobe();
+          globeObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+    globeObserver.observe(globeContainer);
+  }
 
 
 
