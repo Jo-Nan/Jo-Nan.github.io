@@ -19,7 +19,7 @@
   --border-strong: #d4d2cd;
   --text:        #1a1a1a;
   --text-muted:  #5b5b58;
-  --text-faint:  #8e8d88;
+  --text-faint:  #6c6b66;
   --accent:      #2256c5;        /* deep cobalt */
   --accent-soft: #e8efff;
   --accent-line: #2256c520;
@@ -45,7 +45,7 @@
   --border-strong: #353a49;
   --text:        #e9eaee;
   --text-muted:  #a3a6b1;
-  --text-faint:  #6c6f7b;
+  --text-faint:  #9a9eac;
   --accent:      #7aa8ff;
   --accent-soft: #1b2540;
   --accent-line: #7aa8ff30;
@@ -73,7 +73,7 @@ img { max-width: 100%; display: block; }
 a { color: var(--accent); text-decoration: none; transition: color .15s var(--ease); }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
-section { scroll-margin-top: 72px; }
+section, article[id] { scroll-margin-top: 72px; }
 
 /* ---------- Layout ---------- */
 .container {
@@ -203,7 +203,7 @@ section { scroll-margin-top: 72px; }
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr 220px;
-  gap: 44px;
+  gap: 24px 44px;
   align-items: start;
 }
 .hero__aside { justify-self: end; }
@@ -315,6 +315,12 @@ section { scroll-margin-top: 72px; }
   border-color: var(--accent);
   background: var(--accent-soft);
   text-decoration: none;
+}
+.hero__link--cv {
+  border-color: var(--accent-line);
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
 }
 .hero__link svg { width: 14px; height: 14px; }
 
@@ -483,7 +489,13 @@ section { scroll-margin-top: 72px; }
   font-size: 0.75rem;
 }
 
+#experience .timeline__details li + li { margin-top: 8px; }
+.timeline__paper { display: inline-block; margin: 10px 0 0 14px; font-size: 0.86rem; }
+.timeline__school { margin: 0; }
+
 /* ---------- Publications ---------- */
+.pub-note { margin: -8px 0 20px; color: var(--text-muted); font-size: 0.86rem; }
+.submissions-title { font-size: 1.08rem; margin: 32px 0 14px; }
 .pub-list {
   display: flex;
   flex-direction: column;
@@ -517,7 +529,7 @@ section { scroll-margin-top: 72px; }
   justify-content: center;
   border: 1px solid var(--border);
 }
-.pub__thumb img {
+.pub__thumb img, .solar-figure {
   width: 100%; height: 100%;
   object-fit: contain;
   padding: 8px;
@@ -538,7 +550,7 @@ section { scroll-margin-top: 72px; }
   color: var(--text-muted);
   line-height: 1.55;
 }
-.pub__authors .me {
+.pub__authors .me, .pub-note .me {
   color: var(--text);
   font-weight: 600;
   border-bottom: 1.5px solid var(--accent);
@@ -627,6 +639,8 @@ section { scroll-margin-top: 72px; }
 .award__name { color: var(--text); }
 
 /* ---------- Service ---------- */
+.service-honor { margin: 0 0 20px; }
+.service-label { font-size: 0.92rem; font-weight: 500; margin: 18px 0 0; }
 .service-tags {
   display: flex;
   flex-wrap: wrap;
@@ -942,7 +956,7 @@ section { scroll-margin-top: 72px; }
   .awards-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 920px) {
   .navbar__links {
     position: absolute;
     top: 100%;
@@ -964,6 +978,23 @@ section { scroll-margin-top: 72px; }
   }
   .navbar__links a { display: block; padding: 8px 12px; }
   .menu-toggle { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding-top: 24px; }
+  .hero__grid { gap: 18px; }
+  .hero__links { margin-top: 0; }
+  .hero__link { padding: 6px 9px; justify-content: center; }
+  .hero__links { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero__link--cv { gap: 4px; white-space: nowrap; }
+  .hero__photo-wrapper { width: 112px; height: 112px; }
+  .hero__name { font-size: 1.8rem; }
+  .hero__title { font-size: 0.91rem; }
+  .hero__affiliation { margin-bottom: 14px; }
+  .interest-tag { padding: 3px 8px; }
+  .about-card, .timeline__item { padding: 18px 16px; }
+  .timeline__header { row-gap: 2px; }
+  .section__title { font-size: 1.18rem; }
 
   .pub {
     grid-template-columns: 1fr;
@@ -972,6 +1003,6 @@ section { scroll-margin-top: 72px; }
     width: 100%;
     height: 140px;
   }
-  .news-list li { grid-template-columns: 80px 1fr; gap: 12px; }
+  .news-list li { grid-template-columns: 1fr; gap: 2px; }
   .pub__links { margin-left: 0; width: 100%; flex-wrap: wrap; }
 }

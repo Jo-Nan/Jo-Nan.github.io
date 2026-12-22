@@ -4,17 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nan Qiao — Ph.D. Student | Reinforcement Learning &amp; LLM Post-training</title>
+  <title>Nan Qiao 乔楠 | Reinforcement Learning &amp; Multimodal AI</title>
   <meta name="description"
-    content="Academic homepage of Nan Qiao, Ph.D. student in Computer Science at Central South University and visiting researcher at Tsinghua University. Research in Reinforcement Learning, LLM Post-training, LLM Optimization, and Federated Learning." />
+    content="Nan Qiao (乔楠), Ph.D. from Central South University. Research on reinforcement learning for language models, multimodal reasoning, tool use and offline RL." />
   <meta name="keywords"
-    content="Nan Qiao, reinforcement learning, LLM post-training, federated learning, LLM optimization, Tsinghua University, Central South University" />
+    content="Nan Qiao, 乔楠, reinforcement learning, LLM post-training, multimodal agents, offline RL, Tencent Hunyuan, Tsinghua University, Central South University" />
   <meta name="author" content="Nan Qiao" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Nan Qiao — Academic Homepage" />
   <meta property="og:description"
-    content="Ph.D. Student. Research in Reinforcement Learning, LLM Post-training, LLM Optimization, and Federated Learning." />
+    content="Research on reinforcement learning for language models, multimodal agents and offline RL. Ph.D., Central South University." />
   <meta property="og:type" content="website" />
 
   <!-- Favicon -->
@@ -28,7 +28,7 @@
     href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Zhi+Mang+Xing&family=Long+Cang&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261222" />
 </head>
 
 <body>
@@ -40,6 +40,7 @@
       <ul class="navbar__links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#news">News</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#awards">Awards</a></li>
@@ -70,19 +71,19 @@
     <div class="container">
       <div class="hero__grid">
         <div class="hero__intro reveal">
-          <h1 class="hero__name">Nan Qiao <span class="zh">乔楠</span></h1>
-          <p class="hero__title">Ph.D. Student · Computer Science</p>
+          <h1 class="hero__name">Nan Qiao <span class="zh" lang="zh-CN">乔楠</span></h1>
+          <p class="hero__title">Ph.D. in Computer Science and Technology</p>
           <p class="hero__affiliation">
-            <strong>Central South University</strong> (Expected Dec. 2026)<br />
-            Visiting <strong>Tsinghua University</strong>, CS Dept., Institute of HCI
+            <strong>Central South University</strong> · Dec 2026<br />
+            Former Qingyun Intern at <a href="#experience">Tencent Hunyuan</a>
           </p>
 
           <div class="interests">
-            <span class="interest-tag">Reinforcement Learning</span>
-            <span class="interest-tag">On-Policy Distillation</span>
-            <span class="interest-tag">LLM Optimization</span>
+            <span class="interest-tag">RL for LLMs</span>
+            <span class="interest-tag">Multimodal Reasoning</span>
+            <span class="interest-tag">AI Agents</span>
+            <span class="interest-tag">Offline RL</span>
             <span class="interest-tag">Federated Learning</span>
-            <span class="interest-tag">Decision Intelligence</span>
           </div>
         </div>
 
@@ -118,14 +119,14 @@
             </svg>
             GitHub
           </a>
-          <a href="assets/NanQiao-CV.pdf" class="hero__link" target="_blank" rel="noopener">
+          <a href="assets/NanQiao-CV.pdf?v=20261222" class="hero__link hero__link--cv" aria-label="Bilingual CV, Chinese and English, PDF" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
               <path d="M14 2v6h6"></path>
               <path d="M16 13H8M16 17H8M10 9H8"></path>
             </svg>
-            CV
+            CV · <span lang="zh-CN">中文</span> / EN
           </a>
         </div>
       </div>
@@ -133,17 +134,19 @@
       <div class="about-card reveal">
         <span class="about-card__label" data-icon="👨‍💻">about me</span>
         <p class="about-card__body">
-          I am a fifth-year Ph.D. student in Computer Science at Central South University
-          (expected graduation: <span class="hl">Dec. 2026</span>), currently
-          visiting the Department of Computer Science and Technology,
-          <span class="hl">Tsinghua University</span>, advised by
-          <a href="https://juren1987.github.io/" target="_blank" rel="noopener">Prof. Ju Ren</a>.
+          I use <span class="hl">reinforcement learning</span> to teach multimodal agents when to use tools.
+          At <a href="#experience">Tencent Hunyuan</a>, I studied how agents can learn from tool-assisted answers
+          to read charts and calculate on their own.
         </p>
         <p class="about-card__body">
-          My research focuses on principled algorithms for <span class="hl">Offline RL</span>,
-          RL for Mid-training, and Decision Intelligence. I focus on a less-studied
-          yet fundamental problem: <span class="hl">stabilizing critic-model training</span>
-          for reinforcement learning.
+          I earned my Ph.D. at Central South University under
+          <a href="https://juren1987.github.io/" target="_blank" rel="noopener">Prof. Ju Ren</a>
+          and visited Tsinghua University as a Ph.D. student. I study how to keep value estimates stable
+          in <a href="#publications">offline RL</a> when data are scarce.
+        </p>
+        <p class="about-card__body">
+          I’m seeking <span class="hl">full-time</span> research scientist or algorithm engineer roles
+          in RL for LLMs, multimodal AI and agents. <a href="mailto:nanqiao.ai@gmail.com">Get in touch</a>.
         </p>
       </div>
     </div>
@@ -155,26 +158,67 @@
       <h2 class="section__title reveal" data-icon="📰">Recent News</h2>
       <ul class="news-list reveal">
         <li>
+          <span class="news-date">Dec 2026</span>
+          <span class="news-content">I earned my <strong>Ph.D.</strong> in Computer Science and Technology from Central South University.</span>
+        </li>
+        <li>
+          <span class="news-date">Dec 2026</span>
+          <span class="news-content">I completed my <a href="#experience">Qingyun internship at Tencent Hunyuan</a>, working on multimodal reasoning and tool use.</span>
+        </li>
+        <li>
+          <span class="news-date">2026</span>
+          <span class="news-content">Our <a href="#solar">paper on photovoltaic power forecasting</a> was accepted by the <strong>Chinese Journal of Electronics</strong> for 2027.</span>
+        </li>
+        <li>
+          <span class="news-date">2026</span>
+          <span class="news-content">I received the <strong>ICML Outstanding Reviewer</strong> award.</span>
+        </li>
+        <li>
           <span class="news-date">May 2026</span>
-          <span class="news-content">Paper <em>“AdamO: A Collapse-Suppressed Optimizer for Offline RL”</em> accepted by
-            <strong>ICML 2026</strong>.</span>
+          <span class="news-content"><a href="#adamo">AdamO</a>, our optimizer for preventing critic collapse in offline RL, was accepted at <strong>ICML 2026</strong>.</span>
         </li>
         <li>
           <span class="news-date">Jan 2026</span>
-          <span class="news-content">Paper <em>“Less is More: Clustered Cross-Covariance Control for Offline RL”</em>
-            accepted by <strong>ICLR 2026</strong>.</span>
-        </li>
-        <li>
-          <span class="news-date">Jan 2026</span>
-          <span class="news-content">Paper <em>“FORLER: Federated Offline RL with Q-Ensemble and Actor Rectification”</em>
-            accepted by <strong>IEEE ICC 2026</strong>.</span>
+          <span class="news-content"><a href="#c4">C⁴</a> was accepted at <strong>ICLR 2026</strong> and <a href="#forler">FORLER</a> at <strong>IEEE ICC 2026</strong>.</span>
         </li>
         <li>
           <span class="news-date">Dec 2025</span>
-          <span class="news-content">Paper <em>“FOVA: Offline Federated RL with Mixed-Quality Data”</em>
-            accepted by <strong>IEEE/ACM ToN</strong>.</span>
+          <span class="news-content"><a href="#fova">FOVA</a> was accepted by <strong>IEEE/ACM Transactions on Networking</strong>.</span>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ============== Experience ============== -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section__title reveal" data-icon="💼">Industry Experience</h2>
+      <div class="timeline">
+        <article class="timeline__item reveal">
+          <div class="timeline__header">
+            <h3 class="timeline__school">Tencent Hunyuan</h3>
+            <span class="timeline__date">Jun 2026 — Dec 2026</span>
+          </div>
+          <p class="timeline__degree">Qingyun Intern · Multimodal Understanding</p>
+          <ul class="timeline__details">
+            <li>Worked on mid-training, supervised fine-tuning and reinforcement learning for vision-language models. Extended verl to combine predictions from multiple teachers at each token during on-policy distillation.</li>
+            <li>Built nearly 10,000 training examples for multimodal agents. With tools enabled, the RL model beat the supervised baseline by <em>over 15 percentage points</em> on average across five visual benchmarks.</li>
+            <li>Traced answers back to image observations, calculations and tool outputs. On 50 tasks, the resulting explanations used <em>over 95% fewer characters</em> than the original tool-use traces.</li>
+          </ul>
+        </article>
+        <article class="timeline__item reveal">
+          <div class="timeline__header">
+            <h3 class="timeline__school">State Grid</h3>
+            <span class="timeline__date">2025 — Dec 2026</span>
+          </div>
+          <p class="timeline__degree">Research Collaboration · Solar Power Forecasting and Inverter Control</p>
+          <ul class="timeline__details">
+            <li>Deployed rolling 24-hour solar forecasts on edge devices in Shanxi. The system updated every 15 minutes and achieved <em>over 90% accuracy</em>.</li>
+            <li>Used forecast confidence and network latency to decide when to query the cloud. Trained inverter control policies offline using historical grid data.</li>
+          </ul>
+          <a class="timeline__paper" href="#solar">Related paper in Chinese Journal of Electronics ↓</a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -187,7 +231,7 @@
         <div class="timeline__item reveal">
           <div class="timeline__header">
             <span class="timeline__school">Tsinghua University</span>
-            <span class="timeline__date">Sep 2022 — Present</span>
+            <span class="timeline__date">Sep 2022 — Dec 2026</span>
           </div>
           <p class="timeline__degree">Visiting Ph.D. Student · Dept. of Computer Science and Technology</p>
           <ul class="timeline__details">
@@ -214,9 +258,9 @@
         <div class="timeline__item reveal">
           <div class="timeline__header">
             <span class="timeline__school">Central South University</span>
-            <span class="timeline__date">Sep 2021 — Present</span>
+            <span class="timeline__date">Sep 2021 — Dec 2026</span>
           </div>
-          <p class="timeline__degree">Ph.D. in Computer Science and Technology (Expected Dec. 2026)</p>
+          <p class="timeline__degree">Ph.D. in Computer Science and Technology</p>
           <ul class="timeline__details">
             <li>Advisor:
               <a href="https://juren1987.github.io/" target="_blank" rel="noopener">Prof. Ju Ren</a>
@@ -244,13 +288,41 @@
   <section class="section" id="publications">
     <div class="container container--wide">
       <h2 class="section__title reveal" data-icon="📚">Publications</h2>
-      <p style="margin: -10px 0 22px; color: var(--text-faint); font-size: 0.86rem;">
-        <span style="color: var(--text); font-weight:600; border-bottom:1.5px solid var(--accent);">Bold underlined</span>
-        denotes the author of this page.
+      <p class="pub-note">
+        <span class="me">Nan Qiao</span> · * Equal contribution
       </p>
       <div class="pub-list">
+        <article id="solar" class="pub reveal">
+          <div class="pub__thumb">
+            <svg class="solar-figure" viewBox="0 0 160 105" aria-hidden="true">
+              <rect width="160" height="105" fill="#f4f9ff"/>
+              <g stroke="#eaa023" stroke-width="2" stroke-linecap="round">
+                <circle cx="33" cy="27" r="10" fill="#ffce5c"/>
+                <path d="M33 9v4m0 28v4M15 27h4m28 0h4M20 14l3 3m20 20 3 3M20 40l3-3m20-20 3-3"/>
+              </g>
+              <g fill="none" stroke="#577699" stroke-width="2">
+                <path fill="#fff" d="M91 39a9 9 0 0 1 1-18 15 15 0 0 1 29-1 10 10 0 1 1 2 19Z"/>
+                <path stroke-dasharray="3 3" d="M105 42v9H63v10m60-19v16"/>
+                <path d="M41 81v10m-16 1h32"/>
+              </g>
+              <path fill="#356ed3" d="M22 56h48l-8 26H14Z"/>
+              <path stroke="#d4f2ff" stroke-width="1.3" d="M19 65h49m-52 9h49M34 56l-8 26m20-26-8 26m20-26-8 26"/>
+              <rect x="87" y="59" width="58" height="33" rx="3" fill="#fff" stroke="#8aacc9"/>
+              <path d="M92 85c12 0 14-19 23-19s10 19 25 19" stroke="#14836c" stroke-width="2.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="pub__content">
+            <h3 class="pub__title">Cloud-Edge Collaborative Large Models for Robust Photovoltaic Power Forecasting</h3>
+            <p class="pub__authors"><span class="me">Nan Qiao</span>*, Shuning Wang*, Sijing Duan, Wenpeng Cui, Yuzhe Chen, Qingchen Yang, Xingyuan Hua, Ju Ren</p>
+            <div class="pub__meta">
+              <span class="pub__venue">Chinese Journal of Electronics 2027</span>
+              <span class="pub__badge pub__badge--accepted">Accepted</span>
+              <span class="pub__badge pub__badge--ccfa">CCF T1</span>
+            </div>
+          </div>
+        </article>
 
-        <article class="pub reveal">
+        <article id="adamo" class="pub reveal">
           <div class="pub__thumb"><img src="assets/adamo_logo_gen.png" alt="AdamO" /></div>
           <div class="pub__content">
             <h3 class="pub__title">AdamO: A Collapse-Suppressed Optimizer for Offline RL</h3>
@@ -268,7 +340,7 @@
           </div>
         </article>
 
-        <article class="pub reveal">
+        <article id="c4" class="pub reveal">
           <div class="pub__thumb"><img src="assets/c4_logo.svg" alt="C4" /></div>
           <div class="pub__content">
             <h3 class="pub__title">Less is More: Clustered Cross-Covariance Control for Offline RL</h3>
@@ -284,7 +356,7 @@
           </div>
         </article>
 
-        <article class="pub reveal">
+        <article id="forler" class="pub reveal">
           <div class="pub__thumb"><img src="assets/forler_logo.svg" alt="FORLER" /></div>
           <div class="pub__content">
             <h3 class="pub__title">FORLER: Federated Offline Reinforcement Learning with Q-Ensemble and Actor Rectification</h3>
@@ -300,7 +372,7 @@
           </div>
         </article>
 
-        <article class="pub reveal">
+        <article id="fova" class="pub reveal">
           <div class="pub__thumb"><img src="assets/fova_logo.svg" alt="FOVA" /></div>
           <div class="pub__content">
             <h3 class="pub__title">FOVA: Offline Federated Reinforcement Learning with Mixed-Quality Data</h3>
@@ -355,6 +427,17 @@
         </article>
 
       </div>
+      <h3 class="submissions-title reveal">Submitted Manuscripts</h3>
+      <article class="pub pub--no-image reveal">
+        <div class="pub__content">
+          <h4 class="pub__title">ScrEye: Agent-driven Screen Content Recovery from HDMI Electromagnetic Leakage</h4>
+          <p class="pub__authors">Shuning Wang*, <span class="me">Nan Qiao</span>*, Linghui Zhong, Hao Pan, Ju Ren</p>
+          <div class="pub__meta">
+            <span class="pub__venue">ACM MobiCom 2027</span>
+            <span class="pub__badge pub__badge--thcpl">Submitted</span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -363,8 +446,6 @@
     <div class="container">
       <h2 class="section__title reveal" data-icon="🏆">Honors &amp; Awards</h2>
       <div class="awards-grid reveal">
-        <!-- <div class="award"><span class="award__year">2026</span><span class="award__name"><span class="hl">Tencent Qingyun</span></span></div> -->
-        <div class="award"><span class="award__year">2026</span><span class="award__name">ICML Gold Reviewer</span></div>
         <div class="award"><span class="award__year">2025</span><span class="award__name">Excellent Student, CSU</span></div>
         <div class="award"><span class="award__year">2024</span><span class="award__name">President's Scholarship, CSU</span></div>
         <div class="award"><span class="award__year">2023</span><span class="award__name">Encouragement Scholarship</span></div>
@@ -386,13 +467,21 @@
     <div class="container">
       <h2 class="section__title reveal" data-icon="🤝">Academic Service</h2>
       <div class="reveal">
-        <p style="margin:0; color: var(--text-muted); font-size:0.95rem;">Reviewer for the following venues:</p>
+        <p class="service-honor"><span class="hl">ICML Outstanding Reviewer</span> · 2026</p>
+        <h3 class="service-label">Conference reviewer or subreviewer</h3>
         <div class="service-tags">
           <span class="service-tag">ICML</span>
           <span class="service-tag">NeurIPS</span>
+          <span class="service-tag">ICLR</span>
+          <span class="service-tag">AAAI</span>
+          <span class="service-tag">WWW</span>
+          <span class="service-tag">ACM MM</span>
           <span class="service-tag">KDD</span>
           <span class="service-tag">ICDCS</span>
           <span class="service-tag">MSN</span>
+        </div>
+        <h3 class="service-label">Journal reviewer or subreviewer</h3>
+        <div class="service-tags">
           <span class="service-tag">IEEE/ACM ToN</span>
           <span class="service-tag">IEEE TMC</span>
           <span class="service-tag">IEEE TCCN</span>
