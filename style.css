@@ -495,7 +495,6 @@ section, article[id] { scroll-margin-top: 72px; }
 
 /* ---------- Publications ---------- */
 .pub-note { margin: -8px 0 20px; color: var(--text-muted); font-size: 0.86rem; }
-.submissions-title { font-size: 1.08rem; margin: 32px 0 14px; }
 .pub-list {
   display: flex;
   flex-direction: column;
