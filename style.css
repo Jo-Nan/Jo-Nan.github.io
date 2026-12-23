@@ -658,36 +658,39 @@ section, article[id] { scroll-margin-top: 72px; }
 
 /* ---------- Visitors ---------- */
 .visitors {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 22px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 14px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  max-width: 380px;
-  margin: 0 auto;
 }
-.visitors__globe {
+.visitors__map {
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.visitors__map img { width: 100%; height: auto; }
+.visitors [hidden] { display: none; }
+.visitors__caption {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  min-height: 200px;
-}
-.visitors__globe canvas,
-.visitors__globe img {
-  max-width: 100%;
-  height: auto;
-}
-.visitors__hint {
-  margin: 0;
-  font-size: 0.74rem;
-  color: var(--text-faint);
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
   text-align: center;
-  letter-spacing: 0.01em;
 }
+.visitors__retry {
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+.visitors__retry:hover { border-color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .footer {
