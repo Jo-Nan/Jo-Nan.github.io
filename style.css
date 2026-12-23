@@ -665,32 +665,14 @@ section, article[id] { scroll-margin-top: 72px; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.visitors__map {
-  background: var(--surface-2);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-.visitors__map img { width: 100%; height: auto; }
-.visitors [hidden] { display: none; }
-.visitors__caption {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+#visitors[hidden] { display: none; }
+.visitors img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+.visitors figcaption {
   margin-top: 10px;
   color: var(--text-muted);
   font-size: 0.8rem;
   text-align: center;
 }
-.visitors__retry {
-  border: 1px solid var(--accent-line);
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 4px;
-  padding: 3px 10px;
-}
-.visitors__retry:hover { border-color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .footer {

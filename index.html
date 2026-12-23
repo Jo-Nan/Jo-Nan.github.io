@@ -28,7 +28,7 @@
     href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Zhi+Mang+Xing&family=Long+Cang&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=20261223" />
+  <link rel="stylesheet" href="style.css?v=20261223-2" />
 </head>
 
 <body>
@@ -480,21 +480,15 @@
     </div>
   </section>
 
-  <!-- ============== Visitors ============== -->
-  <section class="section" id="visitors">
+  <!-- Keep the whole section out of the layout until a live map is ready. -->
+  <section class="section" id="visitors" hidden>
     <div class="container">
-      <h2 class="section__title reveal" data-icon="🌏">Visitors</h2>
-      <div class="visitors reveal" id="visitorMap">
-        <div class="visitors__map">
-          <img class="visitors__base" src="assets/world-land.svg" width="720" height="320" alt="" />
-          <img class="visitors__live" alt="Map of recent visitor locations" hidden
-            data-src="https://mapmyvisitors.com/map.png?d=n0IFyMykt4v8i9CzzFjB7uZ8FRf-2PIx_YpgA3YvG1c" />
-        </div>
-        <div class="visitors__caption">
-          <span role="status" aria-live="polite">Loading visitor data…</span>
-          <button type="button" class="visitors__retry" hidden>Retry</button>
-        </div>
-      </div>
+      <h2 class="section__title" data-icon="🌏">Visitors</h2>
+      <figure class="visitors">
+        <img id="visitorMap" alt="Map of recent visitor locations" fetchpriority="low"
+          src="https://mapmyvisitors.com/map.png?d=n0IFyMykt4v8i9CzzFjB7uZ8FRf-2PIx_YpgA3YvG1c" />
+        <figcaption>Recent visitors · MapMyVisitors</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -516,7 +510,7 @@
   <div class="cursor cursor--dot"  id="cursorDot"  aria-hidden="true"></div>
   <div class="cursor cursor--ring" id="cursorRing" aria-hidden="true"></div>
 
-  <script src="script.js?v=20261223"></script>
+  <script src="script.js?v=20261223-2"></script>
 </body>
 
 </html>

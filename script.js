@@ -102,50 +102,6 @@
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- Visitor map ---------- */
-  const visitorMap = document.getElementById('visitorMap');
-  if (visitorMap) {
-    const live = visitorMap.querySelector('.visitors__live');
-    const base = visitorMap.querySelector('.visitors__base');
-    const status = visitorMap.querySelector('[role="status"]');
-    const retry = visitorMap.querySelector('.visitors__retry');
-    let timer;
-
-    function unavailable() {
-      clearTimeout(timer);
-      status.textContent = 'Visitor data unavailable.';
-      retry.hidden = false;
-    }
-
-    live.addEventListener('error', unavailable);
-    live.addEventListener('load', () => {
-      // A tracking pixel is not a visible map.
-      if (live.naturalWidth <= 1 || live.naturalHeight <= 1) return unavailable();
-      clearTimeout(timer);
-      base.hidden = true;
-      live.hidden = false;
-      retry.hidden = true;
-      status.textContent = 'Recent visitors · MapMyVisitors';
-    });
-
-    function requestMap() {
-      retry.hidden = true;
-      status.textContent = 'Loading visitor data…';
-      // A late response can still replace the local land outlines.
-      timer = setTimeout(unavailable, 10000);
-      live.src = live.dataset.src;
-    }
-
-    retry.addEventListener('click', requestMap);
-    const mapObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        mapObserver.disconnect();
-        requestMap();
-      }
-    }, { rootMargin: '300px 0px' });
-    mapObserver.observe(visitorMap);
-  }
-
   /* ---------- Custom cursor ---------- */
   const dot  = document.getElementById('cursorDot');
   const ring = document.getElementById('cursorRing');
