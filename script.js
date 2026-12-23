@@ -102,6 +102,35 @@
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* Count successful map views across the public homepage, even when hidden. */
+  const visitorSection = document.getElementById('visitors');
+  const visitorMap = document.getElementById('visitorMap');
+  if (visitorSection && visitorMap && location.origin === 'https://jo-nan.github.io') {
+    const minimumVisits = 100;
+    async function onMapReady() {
+      if (visitorMap.naturalWidth <= 1 || visitorMap.naturalHeight <= 1) return;
+      try {
+        const response = await fetch('https://bsz.saop.cc/api', {
+          method: 'POST',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          headers: { 'x-bsz-referer': location.origin + '/' },
+        });
+        if (!response.ok) return;
+        const { success, data } = await response.json();
+        const views = data?.page_pv;
+        if (success === true && Number.isSafeInteger(views) && views >= minimumVisits) {
+          visitorSection.hidden = false;
+        }
+      } catch {
+        // A blocked counter or invalid response must never reveal an empty section.
+      }
+    }
+
+    if (visitorMap.complete) onMapReady();
+    else visitorMap.addEventListener('load', onMapReady, { once: true });
+  }
+
   /* ---------- Custom cursor ---------- */
   const dot  = document.getElementById('cursorDot');
   const ring = document.getElementById('cursorRing');
